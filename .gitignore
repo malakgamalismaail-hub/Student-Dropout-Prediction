@@ -1,0 +1,35 @@
+# Local Python environments
+.venv/
+.venv-*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.vscode/
+.idea/
+
+# Local backups and temporary files
+app_backup*.py
+app_old*.py
+~$*
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Generated benchmark input workloads (keep result CSVs and evidence)
+benchmark_data/
+outputs/benchmark/workloads/
+
+# Local archives and recordings (submit separately when needed)
+*.zip
+*.mp4

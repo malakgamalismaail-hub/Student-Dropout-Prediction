@@ -1,0 +1,5 @@
+Model,Accuracy,Macro F1
+Logistic Regression,0.6994,0.6593
+Random Forest,0.7254,0.6202
+Extra Trees,0.7062,0.6005
+Tuned Logistic Regression,0.7073,0.6678
