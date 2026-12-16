@@ -1,0 +1,51 @@
+{
+  "explained_class": "Dropout",
+  "output_scale": "linear decision score",
+  "base_value": 0.046264592648912584,
+  "decision_score": -1.3151231668208667,
+  "reconstructed_score": -1.3151231668208667,
+  "positive": [
+    {
+      "feature": "cat__Previous qualification_1",
+      "contribution": 0.1243613233901991
+    },
+    {
+      "feature": "cat__Gender_1",
+      "contribution": 0.0867080384663588
+    },
+    {
+      "feature": "cat__Gender_0",
+      "contribution": 0.08519634186679985
+    },
+    {
+      "feature": "cat__Mother's occupation_2",
+      "contribution": 0.08249508797387099
+    },
+    {
+      "feature": "num__Unemployment rate",
+      "contribution": 0.07164224497638738
+    }
+  ],
+  "negative": [
+    {
+      "feature": "num__Curricular units 1st sem (approved)",
+      "contribution": -0.5826762133676322
+    },
+    {
+      "feature": "cat__Course_9003",
+      "contribution": -0.29312102278358804
+    },
+    {
+      "feature": "cat__Application mode_44",
+      "contribution": -0.22201495619898517
+    },
+    {
+      "feature": "num__Curricular units 1st sem (grade)",
+      "contribution": -0.1792400752559656
+    },
+    {
+      "feature": "cat__Mother's qualification_3",
+      "contribution": -0.1613255339107618
+    }
+  ]
+}

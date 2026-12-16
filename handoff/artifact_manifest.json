@@ -1,0 +1,517 @@
+{
+  "model_sha256": "947125945138b810add3f649de96d560e8b606e2c2e5df275d377686ada4ab7d",
+  "artifacts": [
+    {
+      "path": "Model_Explainability_Validation.ipynb",
+      "purpose": "reproducible implementation / instructions",
+      "change": "new",
+      "schema": null,
+      "sha256": "d688da9d8e270e3908a64f2d9c8ae5e4dbaa40232e633073d7face7f40745704"
+    },
+    {
+      "path": "validation/CORE_README.md",
+      "purpose": "reproducible implementation / instructions",
+      "change": "new",
+      "schema": null,
+      "sha256": "42f66dc5039e34d14f9fd4b83cdc338db00b213977236ea27ba4b1bdd58a5531"
+    },
+    {
+      "path": "validation/requirements-validation.txt",
+      "purpose": "reproducible implementation / instructions",
+      "change": "new",
+      "schema": null,
+      "sha256": "97d914e832ecde141b656f7057e5903ccbd0f7d13182c542edc7f286a77391cb"
+    },
+    {
+      "path": "validation/requirements-ui.txt",
+      "purpose": "reproducible implementation / instructions",
+      "change": "new",
+      "schema": null,
+      "sha256": "aef7b52c54c601a1c68e128e2c25541476290c7a1c70c46608f23c79fcf636af"
+    },
+    {
+      "path": "validation/finalize_youssef.py",
+      "purpose": "reproducible implementation / instructions",
+      "change": "new",
+      "schema": null,
+      "sha256": "b19b0f3c77edc5ca0ee0e3e33e754d2c921cde80fa36bdeef94021ea6ad60e00"
+    },
+    {
+      "path": "validation/explainability.py",
+      "purpose": "reproducible implementation / instructions",
+      "change": "new",
+      "schema": null,
+      "sha256": "51af6c46119d83814c7fa4951543fc59b6817098419a93522e930bef1e95dc40"
+    },
+    {
+      "path": "validation/FINAL_README.md",
+      "purpose": "reproducible implementation / instructions",
+      "change": "new",
+      "schema": null,
+      "sha256": "2ed30597809fc7cc38c48339342afe3a58472e947cfe18aa2a393be399c5a9e4"
+    },
+    {
+      "path": "dashboard_data/model_schema.json",
+      "purpose": "dashboard integration artifact",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "model_type",
+          "original_feature_count",
+          "model_feature_count",
+          "feature_names",
+          "categorical_features",
+          "numerical_features",
+          "target_classes",
+          "excluded_features",
+          "sklearn_version",
+          "random_state",
+          "prediction_horizon",
+          "model_sha256"
+        ]
+      },
+      "sha256": "3970c8f42ecd52a8cf9a1c14e13b12fed3b489e74f7c8bb231c76c2f4426b738"
+    },
+    {
+      "path": "dashboard_data/final_metrics.json",
+      "purpose": "dashboard integration artifact",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "model",
+          "accuracy",
+          "macro_precision",
+          "macro_recall",
+          "macro_f1",
+          "weighted_f1",
+          "cv_macro_f1",
+          "cv_score_source",
+          "test_samples",
+          "training_samples",
+          "random_state",
+          "feature_count",
+          "model_sha256"
+        ]
+      },
+      "sha256": "e74ec3223bb86edc2a27544d1e85daf70668bc9943a27b97eb6583fc9bf06151"
+    },
+    {
+      "path": "dashboard_data/classification_report.csv",
+      "purpose": "dashboard integration artifact",
+      "change": "new",
+      "schema": {
+        "columns": [
+          "Class",
+          "Precision",
+          "Recall",
+          "F1-score",
+          "Support"
+        ]
+      },
+      "sha256": "54bb70f7bbd4c669c9f22358bac8b022764327e43a07ac46e8484145e8ce3acb"
+    },
+    {
+      "path": "dashboard_data/confusion_matrix.csv",
+      "purpose": "dashboard integration artifact",
+      "change": "new",
+      "schema": {
+        "columns": [
+          "Actual",
+          "Predicted Dropout",
+          "Predicted Enrolled",
+          "Predicted Graduate"
+        ]
+      },
+      "sha256": "dac3258e1f3c18fa95333d12a9292bd2557052d25838ef825e0076658dfbfb08"
+    },
+    {
+      "path": "dashboard_data/test_students.csv",
+      "purpose": "dashboard integration artifact",
+      "change": "new",
+      "schema": {
+        "columns": [
+          "Original_Row_Index",
+          "Marital status",
+          "Application mode",
+          "Application order",
+          "Course",
+          "Daytime/evening attendance",
+          "Previous qualification",
+          "Previous qualification (grade)",
+          "Nacionality",
+          "Mother's qualification",
+          "Father's qualification",
+          "Mother's occupation",
+          "Father's occupation",
+          "Admission grade",
+          "Displaced",
+          "Educational special needs",
+          "Debtor",
+          "Tuition fees up to date",
+          "Gender",
+          "Scholarship holder",
+          "Age at enrollment",
+          "International",
+          "Curricular units 1st sem (credited)",
+          "Curricular units 1st sem (enrolled)",
+          "Curricular units 1st sem (evaluations)",
+          "Curricular units 1st sem (approved)",
+          "Curricular units 1st sem (grade)",
+          "Curricular units 1st sem (without evaluations)",
+          "Unemployment rate",
+          "Inflation rate",
+          "GDP",
+          "Target"
+        ]
+      },
+      "sha256": "2a5871c010b9087f75090407fade544b1ebedf0ef0d13f2df5d7640ad5acff21"
+    },
+    {
+      "path": "dashboard_data/model_comparison.csv",
+      "purpose": "dashboard integration artifact",
+      "change": "verified existing artifact (may replace only this CSV)",
+      "schema": {
+        "columns": [
+          "Model",
+          "Accuracy",
+          "Macro F1"
+        ]
+      },
+      "sha256": "48968f12fe6615896c8d53efaf046868a0a6269d203142b799bb78afe3fb85d1"
+    },
+    {
+      "path": "dashboard_data/shap_importance.csv",
+      "purpose": "dashboard integration artifact",
+      "change": "verified existing artifact (may replace only this CSV)",
+      "schema": {
+        "columns": [
+          "Feature",
+          "Mean_SHAP"
+        ]
+      },
+      "sha256": "6540438eded31a1efaa2f753632a6302c30c4a0018d05db33878dc9d7c8a7c4b"
+    },
+    {
+      "path": "dashboard_data/fairness_results.csv",
+      "purpose": "dashboard integration artifact",
+      "change": "verified existing artifact (may replace only this CSV)",
+      "schema": {
+        "columns": [
+          "Gender",
+          "Samples",
+          "Actual Dropout Rate",
+          "Predicted Dropout Rate",
+          "Dropout Recall (TPR)",
+          "False Positive Rate (FPR)"
+        ]
+      },
+      "sha256": "ca8da65c32297f0e7731e6edc9aa79d0576928687b72b1b74f1c947b61db5c81"
+    },
+    {
+      "path": "dashboard_data/fairness_summary.json",
+      "purpose": "dashboard integration artifact",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "demographic_parity_difference",
+          "tpr_difference",
+          "fpr_difference",
+          "evaluation_sample_count",
+          "equalized_odds_difference"
+        ]
+      },
+      "sha256": "211effc291e0ddd79b9865bf26f69e1c5f3ee381d5d20140a0ce2515c8cc5842"
+    },
+    {
+      "path": "outputs/explainability/shap_global_importance.png",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": null,
+      "sha256": "18fb4489fd0fc52fd99b8325016eab69e7d3fe75d1c248744818c0e35984852a"
+    },
+    {
+      "path": "outputs/explainability/shap_beeswarm.png",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": null,
+      "sha256": "69108deb8788955ddaf1a3283297ed47b14ce6c68fc760f63a397efde2cdbe6a"
+    },
+    {
+      "path": "outputs/explainability/shap_waterfall.png",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": null,
+      "sha256": "7744399cb598f5c01bf56c46cec2c3f351cb0b74d383c053c06b8b3eac75e82f"
+    },
+    {
+      "path": "outputs/fairness/group_confusion_matrices.csv",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "columns": [
+          "Gender",
+          "TN",
+          "FP",
+          "FN",
+          "TP",
+          "Samples"
+        ]
+      },
+      "sha256": "4a69043a020f15a0d4881ed69e5a8c8b58492e3620595d38acd1e224f9b6d4d4"
+    },
+    {
+      "path": "outputs/fairness/fairness_comparison.png",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": null,
+      "sha256": "edea1676cb7a9fce6e4bda53b593816beca48ce2caa6c4e119f2ed067d55137e"
+    },
+    {
+      "path": "outputs/ml_validation/environment.json",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "python",
+          "platform",
+          "machine",
+          "executed_utc",
+          "packages",
+          "git_commit"
+        ]
+      },
+      "sha256": "b609c9e5f36328c2177203e064307af0a10148bf253b6916df40ab7c02321d7b"
+    },
+    {
+      "path": "outputs/ml_validation/shap_validation.json",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "explained_class",
+          "background_rows",
+          "test_rows_explained",
+          "transformed_features",
+          "class_index",
+          "max_additivity_error",
+          "example_original_row_index",
+          "example_actual",
+          "example_prediction",
+          "example_probabilities",
+          "top_feature",
+          "top_mean_abs_shap"
+        ]
+      },
+      "sha256": "9bbfc12c157f164493a721148e176126a37787abc66363a5779a44827aa62674"
+    },
+    {
+      "path": "outputs/ml_validation/model_comparison_provenance.json",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "Logistic Regression",
+          "Random Forest",
+          "Extra Trees",
+          "Tuned Logistic Regression"
+        ]
+      },
+      "sha256": "a5ca92dded692b8bd64a945f141a2f77f73fc9d5cd331cc1f208ead058564e45"
+    },
+    {
+      "path": "outputs/ml_validation/protected_checksums.json",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "before",
+          "after"
+        ]
+      },
+      "sha256": "5f293fae2336ebeb9fbef8577d8aab25068579d7d9cc52fd1a348a8f84a15bd2"
+    },
+    {
+      "path": "outputs/ml_validation/performance_environment.json",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "python",
+          "platform",
+          "processor",
+          "logical_cpu_count",
+          "physical_cpu_count",
+          "joblib_effective_n_jobs_minus_one",
+          "loky_max_cpu_count",
+          "total_ram_mib",
+          "available_ram_mib_at_start",
+          "native_thread_limit",
+          "execution_utc",
+          "packages",
+          "timing_method",
+          "memory_method",
+          "parallelism_note"
+        ]
+      },
+      "sha256": "dffa4cc1cf7f1afc4134c6b0774256a621bc9b79062fb58a52d99926c6497712"
+    },
+    {
+      "path": "outputs/ml_validation/performance_results.json",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "replicated_estimators",
+          "gridsearch"
+        ]
+      },
+      "sha256": "dc4c08b6d55005f348c8a2005423bb56e7ce01871fad56441000cb6a1533e88d"
+    },
+    {
+      "path": "outputs/ml_validation/gridsearch_cv_results.csv",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "columns": [
+          "param_classifier__C",
+          "param_classifier__class_weight",
+          "param_classifier__solver",
+          "mean_test_score",
+          "std_test_score",
+          "rank_test_score",
+          "mean_fit_time",
+          "std_fit_time"
+        ]
+      },
+      "sha256": "8b02c4f125eb4285b85f9dea87352444a130e0cf4189e455647d3d9ee2a21a2d"
+    },
+    {
+      "path": "outputs/ml_validation/model_runtime.csv",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "columns": [
+          "model",
+          "operation",
+          "wall_seconds",
+          "peak_process_tree_rss_mib",
+          "starting_process_tree_rss_mib",
+          "rss_samples",
+          "accuracy",
+          "macro_f1"
+        ]
+      },
+      "sha256": "83849e1369cb9808f0f1b9200a9814623e5ff0a4899597fd53e157d05dd19f48"
+    },
+    {
+      "path": "outputs/ml_validation/individual_explanation_example.json",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "explained_class",
+          "output_scale",
+          "base_value",
+          "decision_score",
+          "reconstructed_score",
+          "positive",
+          "negative"
+        ]
+      },
+      "sha256": "1e1ede8999875c94cd4f040efd43f2fd1759eeeba3f597cd037814b3ebd2c4b1"
+    },
+    {
+      "path": "outputs/ml_validation/package_versions.txt",
+      "purpose": "analytical experiment output",
+      "change": "new",
+      "schema": null,
+      "sha256": "13babd49574bbf425f46480ee1972026af8c7e66a48df9578678a17b2cd60584"
+    },
+    {
+      "path": "evidence/ml_validation/core_validation_results.json",
+      "purpose": "execution evidence",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "status",
+          "model_sha256",
+          "test_rows",
+          "model_features",
+          "transformed_features",
+          "shap_additivity_max_error",
+          "accuracy",
+          "macro_f1",
+          "fairness_summary",
+          "scope"
+        ]
+      },
+      "sha256": "cf266fed6453766f35be3e817aedbaed95b70bf470edbd9fe46d9f54c3a712aa"
+    },
+    {
+      "path": "evidence/ml_validation/final_integration_results.json",
+      "purpose": "execution evidence",
+      "change": "new",
+      "schema": {
+        "top_level_keys": [
+          "status",
+          "checks",
+          "streamlit_version",
+          "plotly_version",
+          "scope",
+          "model_sha256"
+        ]
+      },
+      "sha256": "b8830b06b5bbb8432779ef5d6880e8169132bed7bd7587f0b5241e7802b20541"
+    },
+    {
+      "path": "evidence/ml_validation/final_execution_log.txt",
+      "purpose": "execution evidence",
+      "change": "new",
+      "schema": null,
+      "sha256": "c580fff2aad8456f4e274b97c6b4848fa23b8a886122ca879118b8e83df0b8dd"
+    },
+    {
+      "path": "handoff/Youssef_Handoff.md",
+      "purpose": "team handoff",
+      "change": "new",
+      "schema": null,
+      "sha256": "6f8e27eb79bba85f55a2048f8259b8558eb8964e77c0a461354d2eddfbeb5747"
+    },
+    {
+      "path": "evidence/ml_validation/01_model_validation.png",
+      "purpose": "execution evidence",
+      "change": "new",
+      "schema": null,
+      "sha256": "3710c95109ccb06522cc0a855ae631133c53e993b9d7457e0832338d413cfd72"
+    },
+    {
+      "path": "evidence/ml_validation/02_model_performance.png",
+      "purpose": "execution evidence",
+      "change": "new",
+      "schema": null,
+      "sha256": "b68d638e33145d831db9b959d7414e1286e24c7baa5bab7c12c5665036586b29"
+    },
+    {
+      "path": "evidence/ml_validation/08_performance_benchmark.png",
+      "purpose": "execution evidence",
+      "change": "new",
+      "schema": null,
+      "sha256": "c54b2bfee26817ec1ca3987db289f30a82bf5c9f4680cd417376b9dbfef8bcf0"
+    },
+    {
+      "path": "evidence/ml_validation/09_integration_tests.png",
+      "purpose": "execution evidence",
+      "change": "new",
+      "schema": null,
+      "sha256": "643193ed35b3ce75b2d05ed9e2e39852daaa0e6a662f69af65af2f576aaa66a9"
+    },
+    {
+      "path": "evidence/ml_validation/10_model_preservation.png",
+      "purpose": "execution evidence",
+      "change": "new",
+      "schema": null,
+      "sha256": "da022d6dc3a4d5f0883309ccd597446759295d3b02608118436b73865da8f941"
+    }
+  ],
+  "manifest_self": "not hashed to avoid recursion"
+}

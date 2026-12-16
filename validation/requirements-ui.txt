@@ -1,0 +1,4 @@
+# Same direct UI versions as Malak's recorded repository requirements.
+streamlit==1.68.0
+plotly==7.2.0
+pyarrow==19.0.1

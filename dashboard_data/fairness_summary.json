@@ -1,0 +1,7 @@
+{
+  "demographic_parity_difference": 0.1974937343358396,
+  "tpr_difference": 0.10602828082361693,
+  "fpr_difference": 0.057322232837450526,
+  "evaluation_sample_count": 885,
+  "equalized_odds_difference": 0.10602828082361693
+}

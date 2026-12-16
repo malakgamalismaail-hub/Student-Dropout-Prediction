@@ -1,0 +1,34 @@
+{
+  "Logistic Regression": {
+    "source": "independently refitted original configuration; matches historical rounding",
+    "replication": {
+      "accuracy": 0.6994350282485876,
+      "macro_f1": 0.6593182349248871,
+      "matches_historical_rounding": true
+    }
+  },
+  "Random Forest": {
+    "source": "independently refitted original configuration; matches historical rounding",
+    "replication": {
+      "accuracy": 0.7254237288135593,
+      "macro_f1": 0.6201579516958323,
+      "matches_historical_rounding": true
+    }
+  },
+  "Extra Trees": {
+    "source": "independently refitted original configuration; matches historical rounding",
+    "replication": {
+      "accuracy": 0.7062146892655368,
+      "macro_f1": 0.6004622502446105,
+      "matches_historical_rounding": true
+    }
+  },
+  "Tuned Logistic Regression": {
+    "source": "preserved canonical model; held-out predictions",
+    "clone_replication": {
+      "accuracy": 0.7073446327683616,
+      "macro_f1": 0.6677619730327097,
+      "matches_historical_rounding": true
+    }
+  }
+}
