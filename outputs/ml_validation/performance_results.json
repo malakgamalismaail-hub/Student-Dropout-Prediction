@@ -1,0 +1,41 @@
+{
+  "replicated_estimators": {
+    "Logistic Regression": {
+      "accuracy": 0.6994350282485876,
+      "macro_f1": 0.6593182349248871,
+      "matches_historical_rounding": true
+    },
+    "Random Forest": {
+      "accuracy": 0.7254237288135593,
+      "macro_f1": 0.6201579516958323,
+      "matches_historical_rounding": true
+    },
+    "Extra Trees": {
+      "accuracy": 0.7062146892655368,
+      "macro_f1": 0.6004622502446105,
+      "matches_historical_rounding": true
+    },
+    "Tuned Logistic Regression": {
+      "accuracy": 0.7073446327683616,
+      "macro_f1": 0.6677619730327097,
+      "matches_historical_rounding": true
+    }
+  },
+  "gridsearch": {
+    "best_params": {
+      "classifier__C": 0.1,
+      "classifier__class_weight": "balanced",
+      "classifier__solver": "lbfgs"
+    },
+    "best_cv_macro_f1": 0.6838840063270752,
+    "historical_cv_macro_f1": 0.6839,
+    "matches_historical_cv_rounding": true,
+    "matches_historical_best_params": true,
+    "candidate_count": 10,
+    "folds": 5,
+    "cv_fits": 50,
+    "heldout_accuracy": 0.7073446327683616,
+    "heldout_macro_f1": 0.6677619730327097,
+    "heldout_predictions_identical_to_canonical": true
+  }
+}

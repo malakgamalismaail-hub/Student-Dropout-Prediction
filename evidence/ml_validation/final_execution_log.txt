@@ -1,0 +1,49 @@
+Fitting independent clone: Logistic Regression
+Logistic Regression | pipeline_fit: 0.283092 s, peak process-tree RSS 144.52 MiB (9 samples)
+Logistic Regression | heldout_predict: 0.008825 s, peak process-tree RSS 143.79 MiB (2 samples)
+Fitting independent clone: Random Forest
+Random Forest | pipeline_fit: 1.952191 s, peak process-tree RSS 209.65 MiB (54 samples)
+Random Forest | heldout_predict: 0.076452 s, peak process-tree RSS 209.87 MiB (4 samples)
+Fitting independent clone: Extra Trees
+Extra Trees | pipeline_fit: 2.183511 s, peak process-tree RSS 318.83 MiB (70 samples)
+Extra Trees | heldout_predict: 0.075483 s, peak process-tree RSS 318.82 MiB (4 samples)
+Fitting independent clone: Tuned Logistic Regression
+Tuned Logistic Regression | pipeline_fit: 0.172834 s, peak process-tree RSS 319.67 MiB (7 samples)
+Tuned Logistic Regression | heldout_predict: 0.007611 s, peak process-tree RSS 318.61 MiB (2 samples)
+Tuned Logistic Regression | canonical_heldout_predict: 0.007822 s, peak process-tree RSS 318.61 MiB (2 samples)
+Tuned Logistic Regression | canonical_heldout_predict_proba: 0.009884 s, peak process-tree RSS 318.61 MiB (2 samples)
+Reproducing GridSearchCV: 10 configurations x 5 folds + final refit
+Tuned Logistic Regression | gridsearch_cv_including_refit: 4.323738 s, peak process-tree RSS 908.56 MiB (134 samples)
+Performance experiments finished; original model and protected files unchanged.
+PASS: held-out exact schema and size
+PASS: prediction and probability shape / sums
+PASS: model schema and ordering
+PASS: canonical metrics match exports
+PASS: model comparison contract
+PASS: classification report matches predictions
+PASS: multiclass confusion matrix
+PASS: fairness schema and all group rates
+PASS: fairness summary matches group rates
+PASS: SHAP table schema and transformed feature coverage
+PASS: optional individual SHAP helper additivity
+PASS: held-out exact schema and size
+PASS: prediction and probability shape / sums
+PASS: model schema and ordering
+PASS: canonical metrics match exports
+PASS: model comparison contract
+PASS: classification report matches predictions
+PASS: multiclass confusion matrix
+PASS: fairness schema and all group rates
+PASS: fairness summary matches group rates
+PASS: SHAP table schema and transformed feature coverage
+PASS: optional individual SHAP helper additivity
+PASS: Streamlit page: Dataset Overview
+PASS: Streamlit page: Exploratory Data Analysis
+PASS: Streamlit page: Model Performance
+PASS: Streamlit page: Student Prediction
+PASS: Streamlit existing-student prediction
+PASS: Streamlit new-student default prediction
+PASS: Streamlit page: Explainable AI (SHAP)
+PASS: Streamlit page: Fairness Analysis
+PASS: all protected file checksums unchanged
+FINAL VALIDATION PASSED; all required checks and handoff generated.

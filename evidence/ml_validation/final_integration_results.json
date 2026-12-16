@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checks": {
+    "held-out exact schema and size": "PASS",
+    "prediction and probability shape / sums": "PASS",
+    "model schema and ordering": "PASS",
+    "canonical metrics match exports": "PASS",
+    "model comparison contract": "PASS",
+    "classification report matches predictions": "PASS",
+    "multiclass confusion matrix": "PASS",
+    "fairness schema and all group rates": "PASS",
+    "fairness summary matches group rates": "PASS",
+    "SHAP table schema and transformed feature coverage": "PASS",
+    "optional individual SHAP helper additivity": "PASS",
+    "Streamlit page: Dataset Overview": "PASS",
+    "Streamlit page: Exploratory Data Analysis": "PASS",
+    "Streamlit page: Model Performance": "PASS",
+    "Streamlit page: Student Prediction": "PASS",
+    "Streamlit existing-student prediction": "PASS",
+    "Streamlit new-student default prediction": "PASS",
+    "Streamlit page: Explainable AI (SHAP)": "PASS",
+    "Streamlit page: Fairness Analysis": "PASS",
+    "all protected file checksums unchanged": "PASS"
+  },
+  "streamlit_version": "1.68.0",
+  "plotly_version": "7.2.0",
+  "scope": "AppTest execution of current unmodified app; not browser visual QA or testing Malak future integration",
+  "model_sha256": "947125945138b810add3f649de96d560e8b606e2c2e5df275d377686ada4ab7d"
+}

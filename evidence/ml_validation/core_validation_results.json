@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "model_sha256": "947125945138b810add3f649de96d560e8b606e2c2e5df275d377686ada4ab7d",
+  "test_rows": 885,
+  "model_features": 30,
+  "transformed_features": 238,
+  "shap_additivity_max_error": 2.6645352591003757e-15,
+  "accuracy": 0.7073446327683616,
+  "macro_f1": 0.6677619730327097,
+  "fairness_summary": {
+    "demographic_parity_difference": 0.1974937343358396,
+    "tpr_difference": 0.10602828082361693,
+    "fpr_difference": 0.057322232837450526,
+    "evaluation_sample_count": 885,
+    "equalized_odds_difference": 0.10602828082361693
+  },
+  "scope": "Core analytical checks only; benchmark and final UI checks pending"
+}

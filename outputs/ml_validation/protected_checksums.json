@@ -1,0 +1,24 @@
+{
+  "before": {
+    "data.csv": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+    "Student_Dropout_Prediction (1).ipynb": "694f8096903791e2b486d0f623948428f2e27d49ff26f82efa1901a8a1ee314f",
+    "dashboard_data\\dropout_model.pkl": "947125945138b810add3f649de96d560e8b606e2c2e5df275d377686ada4ab7d",
+    "dashboard_data\\students.csv": "532b7ba3194cd6d08d6cf6375badd404472a9741798281dada7e47d227319b3d",
+    "app.py": "7fafc2da8e89803583225b0c139d8bbdae8b1a1e7128e60b57563bf869554631",
+    "README.md": "2c31e07b1eb81b73f24e72e091a2b740bec39499510e5edb2cd1da1d2f23c154",
+    "requirements.txt": "beba94acb9c638c9a659caf57cd036e69b3edc6c314ee79b1776b89ab67364c9",
+    "Student_Dropout_Prediction_Technical_Report_With_Dashboard_Screenshots.docx": "bef0627b2a296ae4df32c056decb979484e6f5a3a45c65189cfd91f750d30820",
+    "Student_Dropout_Prediction.pptx": "287684bc17e56b771fe44f5ee021c0bc0f66bc95f613736d520fb3b3dcf781c3"
+  },
+  "after": {
+    "data.csv": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+    "Student_Dropout_Prediction (1).ipynb": "694f8096903791e2b486d0f623948428f2e27d49ff26f82efa1901a8a1ee314f",
+    "dashboard_data\\dropout_model.pkl": "947125945138b810add3f649de96d560e8b606e2c2e5df275d377686ada4ab7d",
+    "dashboard_data\\students.csv": "532b7ba3194cd6d08d6cf6375badd404472a9741798281dada7e47d227319b3d",
+    "app.py": "7fafc2da8e89803583225b0c139d8bbdae8b1a1e7128e60b57563bf869554631",
+    "README.md": "2c31e07b1eb81b73f24e72e091a2b740bec39499510e5edb2cd1da1d2f23c154",
+    "requirements.txt": "beba94acb9c638c9a659caf57cd036e69b3edc6c314ee79b1776b89ab67364c9",
+    "Student_Dropout_Prediction_Technical_Report_With_Dashboard_Screenshots.docx": "bef0627b2a296ae4df32c056decb979484e6f5a3a45c65189cfd91f750d30820",
+    "Student_Dropout_Prediction.pptx": "287684bc17e56b771fe44f5ee021c0bc0f66bc95f613736d520fb3b3dcf781c3"
+  }
+}

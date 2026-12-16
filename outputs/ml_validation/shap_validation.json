@@ -1,0 +1,18 @@
+{
+  "explained_class": "Dropout",
+  "background_rows": 100,
+  "test_rows_explained": 300,
+  "transformed_features": 238,
+  "class_index": 0,
+  "max_additivity_error": 2.6645352591003757e-15,
+  "example_original_row_index": 1853,
+  "example_actual": "Graduate",
+  "example_prediction": "Graduate",
+  "example_probabilities": {
+    "Dropout": 0.06266040034852491,
+    "Enrolled": 0.3395254684114289,
+    "Graduate": 0.5978141312400462
+  },
+  "top_feature": "num__Curricular units 1st sem (approved)",
+  "top_mean_abs_shap": 0.9683523736443024
+}

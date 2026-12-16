@@ -1,0 +1,32 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpu_count": 16,
+  "physical_cpu_count": 8,
+  "joblib_effective_n_jobs_minus_one": 4,
+  "loky_max_cpu_count": "4",
+  "total_ram_mib": 15775.3203125,
+  "available_ram_mib_at_start": 1997.65625,
+  "native_thread_limit": 1,
+  "execution_utc": "2026-12-16T01:54:13.143686+00:00",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.4.2",
+    "threadpoolctl": "3.8.0",
+    "psutil": "7.0.0",
+    "shap": "0.47.2",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "matplotlib": "3.10.1",
+    "nbformat": "5.11.1",
+    "nbconvert": "7.18.0",
+    "ipykernel": "7.4.0"
+  },
+  "timing_method": "perf_counter; one measured run per operation; pipeline fit includes preprocessing; prediction includes preprocessing; grid includes 50 CV fits and refit",
+  "memory_method": "20 ms sampled sum of parent and recursive children RSS; MiB; includes existing process/worker memory and may double count shared pages or miss short peaks; not isolated allocation",
+  "parallelism_note": "Original n_jobs=-1 retained; loky pool capped at four via LOKY_MAX_CPU_COUNT, native BLAS/OpenMP limited to one thread. Forest threading may use all available logical CPUs."
+}

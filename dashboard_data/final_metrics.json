@@ -1,0 +1,15 @@
+{
+  "model": "Tuned Logistic Regression",
+  "accuracy": 0.7073446327683616,
+  "macro_precision": 0.6768416270249321,
+  "macro_recall": 0.6767295530680503,
+  "macro_f1": 0.6677619730327097,
+  "weighted_f1": 0.7195491170027256,
+  "cv_macro_f1": 0.6838840063270752,
+  "cv_score_source": "Independently rerun original GridSearchCV; historical rounded result reproduced. Canonical model preserved.",
+  "test_samples": 885,
+  "training_samples": 3539,
+  "random_state": 42,
+  "feature_count": 30,
+  "model_sha256": "947125945138b810add3f649de96d560e8b606e2c2e5df275d377686ada4ab7d"
+}
