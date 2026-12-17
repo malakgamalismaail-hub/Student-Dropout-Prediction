@@ -1,0 +1,25 @@
+{
+  "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "pandas_version": "2.2.3",
+  "pyspark_version": "4.0.1",
+  "java_version": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "operating_system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_cores": 2,
+  "effective_cpu_resource_limit": "not reported by runtime",
+  "ram_gb": 12.67,
+  "execution_mode": "Google Colab Linux local Spark container",
+  "repetitions": 3,
+  "successful_runs": 36,
+  "pandas_runs": 9,
+  "pyspark_runs": 27,
+  "timing_method": "time.perf_counter; ingestion + quality checks + group aggregations + materialized small outputs",
+  "memory_method": "sampled process-tree RSS every 50 ms; estimate; includes child JVM for Spark",
+  "spark_shuffle_partitions": 8,
+  "note": "local[1], local[2], local[4] are Spark local execution modes, not physical multi-machine cluster measurements.",
+  "workloads": {
+    "1x": 4424,
+    "10x": 44240,
+    "100x": 442400
+  },
+  "workload_note": "10x and 100x are replicated records for computational benchmarking only, not additional real students."
+}

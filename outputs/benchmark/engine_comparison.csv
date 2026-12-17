@@ -1,0 +1,4 @@
+workload_multiplier,rows,spark_master,pandas_runtime_seconds,spark_runtime_seconds,pandas_peak_memory_mb,spark_peak_memory_mb,speedup
+1,4424,local[2],0.048294,32.969895,110.45,767.25,0.0014647908341837302
+10,44240,local[2],0.227103,35.058292,135.55,892.61,0.006477868345668408
+100,442400,local[2],2.158552,50.241319,559.78,1001.44,0.042963680949538764

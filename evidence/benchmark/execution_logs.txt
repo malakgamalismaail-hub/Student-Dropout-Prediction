@@ -1,0 +1,8 @@
+FRESH BENCHMARK EXECUTION — USER-REPORTED COLAB EVIDENCE
+Started UTC: 2026-12-15T17:44:08.357796+00:00
+Finished UTC: 2026-12-15T18:02:55.802048+00:00
+Command: /usr/bin/python3 /content/student_dropout_benchmark/work/Mostafa_BigData_Work/scripts/benchmark_runner.py --data /content/student_dropout_benchmark/project/Student-Dropout-Prediction-main/data.csv --workloads 1,10,100 --repetitions 3 --spark
+Exit code: 0
+Verified grouped runs: 36 total (9 Pandas, 27 PySpark); 3 repetitions per configuration; all validation_passed=True; invalid runs=0.
+Environment: Python 3.13.18, Pandas 2.2.3, PySpark 4.0.1, Java 21, Linux, 2 CPU cores, 12.67 GB RAM.
+Note: this log is a concise handoff record based on the Colab output supplied by the user; it is not the original full stdout/stderr log.

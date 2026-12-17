@@ -1,0 +1,105 @@
+{
+  "artifact_count": 20,
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 686,
+      "sha256": "30daa6f8ffeaffbdcadb5d009e69d8298478cd9e52ea968422d39be79e01d261"
+    },
+    {
+      "path": "evidence/benchmark/execution_logs.txt",
+      "size_bytes": 788,
+      "sha256": "d1be0df0750f48e8d5e7f735e8178fda16a7647a3be066061d289921c7a03dc1"
+    },
+    {
+      "path": "evidence/colab_screenshots/memory_comparison_colab.webp",
+      "size_bytes": 14368,
+      "sha256": "ae13e673135e45888468933b49b70de90ddd9823bb4dca209d58299dc7cbaa7e"
+    },
+    {
+      "path": "evidence/colab_screenshots/runtime_comparison_colab.webp",
+      "size_bytes": 13816,
+      "sha256": "03666b19f7461668ff1fa4fa16c089c8a887b5fdf2bb7d5f9c8d9d3bf8cc5aed"
+    },
+    {
+      "path": "evidence/colab_screenshots/spark_parallelism_colab.webp",
+      "size_bytes": 18744,
+      "sha256": "fbe6a6299e54ea5359aa17bb94ce1b892d9c44be59fd92b6a43df5e0761d7fd4"
+    },
+    {
+      "path": "evidence/colab_screenshots/spark_scalability_colab.webp",
+      "size_bytes": 19908,
+      "sha256": "02f153a20c340accfd4b7c96250ce85b5e2391fb301d6ac0ae1740c1742c51dc"
+    },
+    {
+      "path": "evidence/colab_screenshots/speedup_ratio_colab.webp",
+      "size_bytes": 11802,
+      "sha256": "3a2ae6eeb2d0f7e00fe6001f33be3614fd94d93598e66913ae9894a077d1ac87"
+    },
+    {
+      "path": "handoff/Mostafa_Handoff.md",
+      "size_bytes": 2773,
+      "sha256": "728d7b9d83098f5a9e12981257fefee35814b73db2f6a1f9f8c4895d21a499c5"
+    },
+    {
+      "path": "notebooks/Student_Dropout_Big_Data_Benchmark.ipynb",
+      "size_bytes": 4981,
+      "sha256": "26699b7dd552e4784769f738db752d5285dc21ce203883cef35173f84059dc12"
+    },
+    {
+      "path": "outputs/benchmark/benchmark_summary.csv",
+      "size_bytes": 1087,
+      "sha256": "59bc4a2c876ef46d21242e145902240f2f64d77e54d60cf48df69ab501bf02ff"
+    },
+    {
+      "path": "outputs/benchmark/engine_comparison.csv",
+      "size_bytes": 352,
+      "sha256": "d90780bedc3c044a67eea31ec8ddf2d3c9703756aa7bf52c3641b54bdfa7aaed"
+    },
+    {
+      "path": "outputs/benchmark/environment.json",
+      "size_bytes": 1082,
+      "sha256": "1bdf5f687197e4bff4443b3961603bab320a14479b336a1c54871481fbf03ad4"
+    },
+    {
+      "path": "outputs/benchmark/memory_comparison.png",
+      "size_bytes": 68671,
+      "sha256": "8f0da4ea133dc3461bd7d6bb384ec529b213e2d55cc94817de6ae35219175c66"
+    },
+    {
+      "path": "outputs/benchmark/runtime_comparison.png",
+      "size_bytes": 60224,
+      "sha256": "c598535cec231ede32470f590fe5547921c52be2fb78a683228f3ddf4aa77041"
+    },
+    {
+      "path": "outputs/benchmark/scalability_plot.png",
+      "size_bytes": 96227,
+      "sha256": "5eb6b34dbe3ed2a948daff00ce146f3dd1545d5c1e59cc7c6366f1bc23457d57"
+    },
+    {
+      "path": "outputs/benchmark/scalability_summary.csv",
+      "size_bytes": 485,
+      "sha256": "ac57050a6faae0e534687f04c2643945bc1df206111f12a13748b14c9eb7c1df"
+    },
+    {
+      "path": "outputs/benchmark/speedup_plot.png",
+      "size_bytes": 50829,
+      "sha256": "ba0d191c989b99cbff269b340876e7453c77ffbd17f6873b45228a14360c4e80"
+    },
+    {
+      "path": "outputs/benchmark/validation_results.json",
+      "size_bytes": 795,
+      "sha256": "98d5ca351b4b9603241879e05542edd2db7b5093c9e191c968bda93a4cbe3f77"
+    },
+    {
+      "path": "outputs/benchmark/validation_results.txt",
+      "size_bytes": 795,
+      "sha256": "98d5ca351b4b9603241879e05542edd2db7b5093c9e191c968bda93a4cbe3f77"
+    },
+    {
+      "path": "scripts/benchmark_runner.py",
+      "size_bytes": 15788,
+      "sha256": "58dd1cdc39c9781ba27d4dfe466e78880f4b24bd3adebde43fd0ab339909891d"
+    }
+  ]
+}

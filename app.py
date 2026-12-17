@@ -1,4 +1,6 @@
 
+import json
+import hashlib
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -7,7 +9,9 @@ import plotly.express as px
 
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent / "dashboard_data"
+ROOT = Path(__file__).resolve().parent
+BASE = ROOT / "dashboard_data"
+BENCHMARK = ROOT / "outputs" / "benchmark"
 
 OUTCOME_COLORS = {
     "Dropout": "#D97706",
@@ -37,9 +41,26 @@ def load_results():
     shap_data = pd.read_csv(f"{BASE}/shap_importance.csv")
     return comparison, fairness, shap_data
 
-model = load_model()
-df = load_data()
-comparison, fairness, shap_data = load_results()
+@st.cache_data
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+@st.cache_data
+def load_csv(path):
+    return pd.read_csv(path)
+
+try:
+    model = load_model()
+    df = load_data()
+    comparison, fairness, shap_data = load_results()
+    schema = load_json(BASE / "model_schema.json")
+    if list(model.feature_names_in_) != schema["feature_names"] or list(model.classes_) != schema["target_classes"]:
+        raise ValueError("Model and validation schema disagree.")
+    if hashlib.sha256((BASE / "dropout_model.pkl").read_bytes()).hexdigest() != schema["model_sha256"]:
+        raise ValueError("The saved model checksum differs from the validated model.")
+except (OSError, ValueError, KeyError, AttributeError, ImportError) as exc:
+    st.error(f"Unable to load the integrated project artifacts: {exc}")
+    st.stop()
 
 st.title("🎓 Explainable & Fair Student Dropout Prediction")
 st.caption(
@@ -62,7 +83,8 @@ page = st.sidebar.radio(
         "Model Performance",
         "Student Prediction",
         "Explainable AI (SHAP)",
-        "Fairness Analysis"
+        "Fairness Analysis",
+        "Big Data Performance"
     ]
 )
 
@@ -201,18 +223,14 @@ elif page == "Model Performance":
 
     col1, col2, col3 = st.columns(3)
 
-    final_result = comparison.loc[
-        comparison["Model"] == "Tuned Logistic Regression"
-    ].iloc[0]
-
-    col1.metric("Final Accuracy", f"{final_result['Accuracy']:.2%}")
-    col2.metric("Final Macro F1", f"{final_result['Macro F1']:.2%}")
-    col3.metric("5-Fold CV Macro F1", "68.39%")
-
-    st.caption(
-        "Accuracy and Macro F1 are loaded from the saved model comparison "
-        "results. Cross-validation F1 is from the original training experiment."
-    )
+    metrics = load_json(BASE / "final_metrics.json")
+    if metrics["model_sha256"] != schema["model_sha256"]:
+        st.error("The evaluation metrics refer to a different model.")
+        st.stop()
+    col1.metric("Final Accuracy", f"{metrics['accuracy']:.2%}")
+    col2.metric("Final Macro F1", f"{metrics['macro_f1']:.2%}")
+    col3.metric("5-Fold CV Macro F1", f"{metrics['cv_macro_f1']:.2%}")
+    st.caption(f"Held-out evaluation: {metrics['test_samples']:,} records. " + metrics["cv_score_source"])
 
     st.info("Macro F1 gives each outcome class equal weight. This is important "
             "because the dataset has an imbalanced outcome distribution. "
@@ -238,14 +256,8 @@ elif page == "Model Performance":
     st.plotly_chart(fig, use_container_width=True)
 
     st.subheader("Final Classification Report")
-    st.caption("Historical classification report from the original training experiment.")
-
-    report = pd.DataFrame({
-        "Class": ["Dropout", "Enrolled", "Graduate"],
-        "Precision": [0.80, 0.40, 0.83],
-        "Recall": [0.66, 0.59, 0.78],
-        "F1-score": [0.72, 0.47, 0.81]
-    })
+    st.caption("Reproduced metrics on the original held-out test set.")
+    report = load_csv(BASE / "classification_report.csv")
 
     st.dataframe(
         report.style.format({
@@ -255,6 +267,15 @@ elif page == "Model Performance":
         }),
         use_container_width=True
     )
+
+    st.subheader("Confusion Matrix")
+    matrix = load_csv(BASE / "confusion_matrix.csv").set_index("Actual")
+    st.dataframe(matrix, use_container_width=True)
+    st.plotly_chart(px.imshow(matrix.to_numpy(), x=list(matrix.columns), y=list(matrix.index),
+                               text_auto=True, color_continuous_scale="Blues",
+                               labels={"x": "Predicted class", "y": "Actual class", "color": "Students"}),
+                    use_container_width=True)
+    st.caption("Rows are actual outcomes; columns are predictions. The Enrolled class has the lowest F1.")
 
 
 # ==============================
@@ -281,6 +302,11 @@ elif page == "Student Prediction":
             if name == "cat"
         )
     )
+
+    # Use training-fitted encoder categories for the categorical widgets.
+    fitted_cat = preprocessor.named_transformers_["cat"]
+    encoder = next((step for step in fitted_cat.named_steps.values() if hasattr(step, "categories_")), None)
+    category_options = dict(zip(categorical_features, encoder.categories_)) if encoder is not None else {}
 
     missing_features = [feature for feature in feature_columns if feature not in df.columns]
     if missing_features:
@@ -335,28 +361,23 @@ elif page == "Student Prediction":
 
     if prediction_mode == "Existing Student":
 
-        st.warning("These examples come from the full dataset and may include training "
-                   "records. They demonstrate functionality, not independent test performance.")
+        heldout = load_csv(BASE / "test_students.csv")
+        if not set(feature_columns + ["Original_Row_Index", "Target"]).issubset(heldout.columns) or heldout.empty:
+            st.error("The held-out student file is missing required columns or rows.")
+            st.stop()
+        st.info(f"Select from {len(heldout):,} held-out evaluation examples, not training records.")
         student_index = st.number_input(
-            "Select Student Index",
-            min_value=0,
-            max_value=len(df) - 1,
-            value=0,
-            step=1
+            "Select held-out student position", min_value=0,
+            max_value=len(heldout) - 1, value=0, step=1
         )
-
-        student = df.iloc[[int(student_index)]][feature_columns]
-
+        row = heldout.iloc[int(student_index)]
+        student = heldout.iloc[[int(student_index)]].loc[:, feature_columns]
+        st.caption(f"Original dataset row: {int(row['Original_Row_Index'])}")
         st.subheader("Student Information")
         st.dataframe(student, use_container_width=True)
-
         if st.button("Predict Student Outcome"):
             predict_student(student)
-
-            st.write(
-                "Actual Outcome:",
-                df.iloc[int(student_index)]["Target"]
-            )
+            st.write("Actual Outcome:", row["Target"])
 
 
     elif prediction_mode == "New Student":
@@ -385,6 +406,7 @@ elif page == "Student Prediction":
                     # Categorical features identified by the fitted preprocessor.
                     if feature in categorical_features:
 
+                        unique_values = sorted(category_options.get(feature, unique_values))
                         default_value = series.mode().iloc[0]
 
                         default_index = (
@@ -491,27 +513,13 @@ elif page == "Fairness Analysis":
 
     col1, col2 = st.columns(2)
 
-    dp_difference = (
-        fairness["Predicted Dropout Rate"].max()
-        - fairness["Predicted Dropout Rate"].min()
-    )
-    tpr_difference = (
-        fairness["Dropout Recall (TPR)"].max()
-        - fairness["Dropout Recall (TPR)"].min()
-    )
-    fpr_difference = (
-        fairness["False Positive Rate (FPR)"].max()
-        - fairness["False Positive Rate (FPR)"].min()
-    )
-    equalized_odds = max(tpr_difference, fpr_difference)
-
+    fairness_summary = load_json(BASE / "fairness_summary.json")
+    dp_difference = fairness_summary["demographic_parity_difference"]
+    equalized_odds = fairness_summary["equalized_odds_difference"]
     col1.metric("Demographic Parity Difference", f"{dp_difference:.4f}")
     col2.metric("Equalized Odds Difference", f"{equalized_odds:.4f}")
-
-    st.caption(
-        "Fairness differences are calculated directly from the saved "
-        "group-level evaluation results."
-    )
+    st.caption(f"Validated held-out group evaluation: {fairness_summary['evaluation_sample_count']:,} records. "
+               "Dropout is the positive class; Enrolled and Graduate are non-Dropout.")
 
     st.info("Demographic parity compares predicted dropout rates. Equalized odds "
             "summarizes the larger of the true-positive and false-positive rate gaps. "
@@ -564,6 +572,67 @@ elif page == "Fairness Analysis":
         "The observed differences indicate potential fairness "
         "concerns that require further investigation."
     )
+
+# --------------------------------------------------
+# BIG DATA PERFORMANCE
+# --------------------------------------------------
+elif page == "Big Data Performance":
+    st.header("Big Data Performance")
+    st.write("Pandas versus local PySpark on equivalent ingestion, data-quality checks, "
+             "group aggregations and materialized results.")
+    try:
+        engine = load_csv(BENCHMARK / "engine_comparison.csv").sort_values("rows")
+        scale = load_csv(BENCHMARK / "scalability_summary.csv").sort_values(["rows", "parallelism"])
+        environment = load_json(BENCHMARK / "environment.json")
+        validation = load_json(BENCHMARK / "validation_results.json")
+    except (OSError, ValueError, KeyError) as exc:
+        st.error(f"Benchmark artifacts are missing or invalid: {exc}")
+        st.stop()
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Original student records", f"{int(engine['rows'].min()):,}")
+    c2.metric("Largest benchmark workload", f"{int(engine['rows'].max()):,}")
+    c3.metric("Reported validated runs", f"{validation['total_runs']}")
+    st.warning("Expanded 10× and 100× workloads are replicated records for computation only. "
+               "They are not additional students and are not used in model training or evaluation.")
+    st.subheader("Pandas versus PySpark (median runtime)")
+    st.caption("Primary Spark configuration: " + ", ".join(engine['spark_master'].unique()))
+    st.dataframe(engine.style.format({"rows": "{:,}", "pandas_runtime_seconds": "{:.4f}",
+                                    "spark_runtime_seconds": "{:.4f}", "pandas_peak_memory_mb": "{:.2f}",
+                                    "spark_peak_memory_mb": "{:.2f}", "speedup": "{:.4f}×"}), use_container_width=True)
+    runtime = engine.melt(id_vars="rows", value_vars=["pandas_runtime_seconds", "spark_runtime_seconds"],
+                          var_name="Engine", value_name="Seconds")
+    runtime["Engine"] = runtime["Engine"].map({"pandas_runtime_seconds": "Pandas", "spark_runtime_seconds": "PySpark"})
+    st.plotly_chart(px.line(runtime, x="rows", y="Seconds", color="Engine", markers=True,
+                            log_x=True, log_y=True, labels={"rows": "Workload records (log scale)"},
+                            title="Median runtime (seconds, log scale)"), use_container_width=True)
+    st.caption("Pandas was faster at every tested workload. The result is specific to this local environment and workload; it does not establish universal superiority.")
+    st.subheader("Peak memory and engine speedup")
+    mem = engine.melt(id_vars="rows", value_vars=["pandas_peak_memory_mb", "spark_peak_memory_mb"],
+                      var_name="Engine", value_name="Peak memory (MB)")
+    mem["Engine"] = mem["Engine"].map({"pandas_peak_memory_mb": "Pandas", "spark_peak_memory_mb": "PySpark"})
+    mem["Workload"] = mem["rows"].map(lambda n: f"{n:,}")
+    st.plotly_chart(px.bar(mem, x="Workload", y="Peak memory (MB)", color="Engine", barmode="group"), use_container_width=True)
+    st.plotly_chart(px.line(engine, x="rows", y="speedup", markers=True, log_x=True,
+                            title="Engine speedup = Pandas runtime / Spark runtime",
+                            labels={"rows": "Workload records", "speedup": "Speedup ratio"}), use_container_width=True)
+    st.caption("A speedup ratio below 1 indicates that Spark took longer than Pandas. Memory is sampled process-tree RSS, including the Spark JVM; it is an estimate.")
+    st.subheader("Spark local parallelism")
+    st.plotly_chart(px.line(scale, x="rows", y="median_runtime_seconds", color="spark_master", markers=True, log_x=True,
+                            labels={"rows": "Workload records", "median_runtime_seconds": "Median runtime (s)", "spark_master": "Local mode"}), use_container_width=True)
+    st.dataframe(scale.style.format({"rows": "{:,}", "median_runtime_seconds": "{:.4f}", "parallelism_speedup": "{:.4f}×"}), use_container_width=True)
+    st.caption("Parallelism speedup = local[1] median / selected mode median. Local threads are not physical worker machines. Increasing parallelism did not consistently reduce runtime; the reported environment had two CPU cores.")
+    st.subheader("Experimental environment and evidence")
+    st.write(f"{environment['execution_mode']} | Python {environment['python_version'].split()[0]} | "
+             f"PySpark {environment['pyspark_version']} | Pandas {environment['pandas_version']} | "
+             f"{environment['cpu_cores']} CPU cores | {environment['ram_gb']} GB RAM | "
+             f"{environment['repetitions']} repetitions per configuration")
+    st.write("Timing: " + environment["timing_method"])
+    st.write("Memory: " + environment["memory_method"])
+    st.caption("Source: Mostafa's benchmark summaries and Colab evidence. All 36 runs were reported as passing validation. "
+               "The raw per-run CSV and executed notebook outputs were not included in the supplied package; these aggregate results have not been independently rerun.")
+    with st.expander("Full configuration and validation summary"):
+        st.json(environment)
+        st.json(validation)
 
 st.sidebar.divider()
 st.sidebar.caption("Student Dropout Prediction Project")
